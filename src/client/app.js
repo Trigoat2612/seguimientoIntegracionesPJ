@@ -795,7 +795,7 @@ function tacticalIntegrationRow(entry){
 const matchesTacticalText=entry=>!tacticalQuery||norm([entry.name,entry.dependency,entry.history,entry.considerations,entry.statusRaw].join(' ')).includes(norm(tacticalQuery));
 const matchesTacticalState=entry=>tacticalStateFilter==='Todos'||tacticalStateFilter===entry.status;
 function tacticalCard(state,items){
- const klass=({'Validada':'validated','Por validar':'to-validate','En pruebas':'testing','En desarrollo':'developing'})[state]||'unspecified';
+ const klass=({'Validada':'validated','Por validar':'to-validate','En pruebas':'testing','En desarrollo':'developing','Observado':'observed'})[state]||'unspecified';
  const filtered=items.filter(e=>e.status===state&&matchesTacticalState(e)&&matchesTacticalText(e));
  const allCount=items.filter(e=>e.status===state).length;
  return `<article class="tactical-status-panel tactical-${klass}"><div class="tactical-status-panel-heading"><h3>${escape(state)}</h3><strong>${allCount}</strong></div><div class="tactical-item-list">${filtered.map(tacticalIntegrationRow).join('')||'<div class="tactical-empty">Sin integraciones para este filtro.</div>'}</div></article>`;

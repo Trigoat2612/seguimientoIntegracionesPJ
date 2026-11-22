@@ -165,7 +165,7 @@
 .tactical-intro p{margin:0;color:#668298;font-size:11px;line-height:1.65}
 .tactical-intro-actions{display:flex;align-items:flex-end;flex-direction:column;gap:8px;min-width:240px}
 .tactical-origin{font-size:10px;color:#6b8297;text-align:right}
-.tactical-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:15px}
+.tactical-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-bottom:15px}
 .tactical-kpi{display:flex;align-items:center;gap:14px;text-align:left;background:#fff;border:1px solid #dce7f0;border-top:6px solid var(--tactical-color);border-radius:7px;padding:15px 19px;cursor:pointer;transition:box-shadow .17s,transform .17s}
 .tactical-kpi:hover{box-shadow:0 5px 19px #143e6217;transform:translateY(-1px)}
 .tactical-kpi:focus-visible,.tactical-item-button:focus-visible,.tactical-secondary-header:focus-visible{outline:3px solid #31a1ca;outline-offset:2px}
@@ -178,6 +178,7 @@
 .tactical-to-validate{--tactical-color:#123b6a}
 .tactical-testing{--tactical-color:#ca611b}
 .tactical-developing{--tactical-color:#e5a500}
+.tactical-observed{--tactical-color:#985b77}
 .tactical-unspecified{--tactical-color:#8393a4}
 .tactical-main{margin:18px 0 22px}
 .tactical-section-title{display:flex;align-items:end;justify-content:space-between;gap:18px;margin-bottom:14px}
@@ -185,7 +186,7 @@
 .tactical-section-title p{font-size:11px;margin:0;color:#758c9e}
 .tactical-search{display:flex;align-items:center;gap:8px}
 .tactical-search .input{min-width:230px;width:270px}
-.tactical-columns{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;align-items:start}
+.tactical-columns{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;align-items:start}
 .tactical-columns:has(.tactical-status-panel:only-child){grid-template-columns:minmax(250px,520px)}
 .tactical-status-panel{border:1px solid #dae5ee;border-left:5px solid var(--tactical-color);border-radius:7px;background:#fff;min-width:0;overflow:hidden}
 .tactical-status-panel-heading{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:15px 14px 11px;border-bottom:1px solid #eaf0f5}

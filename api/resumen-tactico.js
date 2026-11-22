@@ -4,7 +4,7 @@ import {db} from './incidencias.js';
 import {identifyEditor} from '../src/server/autorizacion-servidor.js';
 import {extractTacticalEntries,compareTacticalEntries} from '../src/shared/tactical/resumen-tactico-migracion.js';
 import {normalizeForChecksum} from '../src/shared/sync/sincronizacion-modelo.js';
-import {tacticalCategoryCounts} from '../src/shared/tactical/tactical.js';
+import {tacticalCategoryCounts,tacticalState} from '../src/shared/tactical/tactical.js';
 import {publishedTacticalEntries} from '../src/shared/tactical/bitacora-publicada.js';
 const error=(res,status,message)=>res.status(status).json({error:message});
 const noCache=res=>{res.setHeader('Cache-Control','no-store');res.setHeader('X-Content-Type-Options','nosniff');};
@@ -23,6 +23,7 @@ async function existingPublished(sql, batchId){
  const rows=await sql`SELECT t.source_row,t.integration_name,
   COALESCE(o.situational_history,t.situational_history) AS situational_history,
   (t.entry || jsonb_build_object(
+    'statusRaw',COALESCE(o.status_raw,t.status_raw),
     'dependency',COALESCE(o.dependency,t.dependency),
     'developmentClose',COALESCE(o.development_close,t.development_close),
     'testsClose',COALESCE(o.tests_close,t.tests_close),
@@ -34,7 +35,7 @@ async function existingPublished(sql, batchId){
   LEFT JOIN tactical_published_overrides o
     ON o.source_batch_id=t.source_batch_id AND o.source_row=t.source_row
   WHERE t.is_active=TRUE AND t.source_batch_id=${batchId}::uuid ORDER BY t.source_row`;
- return publishedTacticalEntries(rows,batchId);
+ return publishedTacticalEntries(rows,batchId).map(entry=>({...entry,status:tacticalState(entry.statusRaw)}));
 }
 async function existing(sql){
  const rows=await sql`SELECT entry FROM tactical_tracking WHERE is_active=TRUE ORDER BY source_row`;

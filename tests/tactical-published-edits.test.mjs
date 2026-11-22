@@ -31,3 +31,13 @@ test('Editor enlazado desde cada tarjeta a una aplicación autenticada',()=>{
  assert.match(app,/actualizar-integraciones\.vercel\.app/);
  assert.match(app,/rel="noopener noreferrer"/);
 });
+
+test('La sobreescritura del estado llega al dashboard y recalcula paneles',()=>{
+ const api=text('api/resumen-tactico.js');
+ const taxonomy=text('src/shared/tactical/tactical.js');
+ const ui=text('src/client/app.js');
+ assert.match(api,/'statusRaw',COALESCE\(o.status_raw,t.status_raw\)/);
+ assert.match(api,/status:tacticalState\(entry.statusRaw\)/);
+ assert.match(taxonomy,/TACTICAL_STATES=.*'Observado'/);
+ assert.match(ui,/'Observado':'observed'/);
+});

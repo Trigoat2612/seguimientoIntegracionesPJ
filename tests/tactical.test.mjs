@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {parseTactical, tacticalDateAlerts, getTacticalSummary, TACTICAL_MAX_ROW} from '../src/shared/tactical/tactical.js';
+import {parseTactical, tacticalDateAlerts, getTacticalSummary, tacticalState, TACTICAL_MAX_ROW} from '../src/shared/tactical/tactical.js';
 
 // Prueba autónoma, sin leer documentos privados ni solicitar OAuth.
 assert.equal(TACTICAL_MAX_ROW,36);
@@ -19,3 +19,6 @@ assert.equal(tacticalDateAlerts('Por Informar','','').length,1);
 assert.equal(tacticalDateAlerts('10/10/2026','11/10/2026','12/10/2026').length,0);
 assert.equal(tacticalDateAlerts('Informe recibido','','').length,0);
 console.log('Pruebas tácticas V1.9.1: correctas');
+
+assert.equal(tacticalState('Observado'),'Observado');
+assert.equal(tacticalState('En Desarrollo'),'En desarrollo');

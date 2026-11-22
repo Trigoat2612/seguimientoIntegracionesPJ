@@ -1,5 +1,5 @@
 /** Resumen táctico de la hoja Seguimiento. Sin almacenamiento del contenido privado. */
-export const TACTICAL_STATES=['Validada','Por validar','En pruebas','En desarrollo'];
+export const TACTICAL_STATES=['Validada','Por validar','En pruebas','En desarrollo','Observado'];
 // El seguimiento táctico autorizado abarca solo las filas 1 a 36, inclusive.
 export const TACTICAL_MAX_ROW=36;
 /** Clasificaciones del filtro: los valores de D se comparan exactamente, no por subcadenas. */
@@ -42,6 +42,7 @@ export function tacticalState(value){
  if(/^por validar(\b|$)/.test(v))return 'Por validar';
  if(/^(en pruebas|en prueba)(\b|$)/.test(v))return 'En pruebas';
  if(/^en desarrollo(\b|$)/.test(v))return 'En desarrollo';
+ if(/^observad[oa](\b|$)/.test(v))return 'Observado';
  return 'Sin clasificar';
 }
 function excelDate(value,meta){
