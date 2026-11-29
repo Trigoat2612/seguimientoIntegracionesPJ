@@ -38,6 +38,10 @@ test('La sobreescritura del estado llega al dashboard y recalcula paneles',()=>{
  const ui=text('src/client/app.js');
  assert.match(api,/'statusRaw',COALESCE\(o.status_raw,t.status_raw\)/);
  assert.match(api,/status:tacticalState\(entry.statusRaw\)/);
- assert.match(taxonomy,/TACTICAL_STATES=.*'Observado'/);
- assert.match(ui,/'Observado':'observed'/);
+ assert.match(taxonomy,/TACTICAL_STATES=\['Validada','Por validar','En pruebas','En desarrollo'\]/);
+ assert.doesNotMatch(taxonomy,/TACTICAL_STATES=.*'Observado'/);
+ assert.doesNotMatch(ui,/'Observado':'observed'/);
+ const css=text('src/client/styles.css');
+ assert.match(css,/\.tactical-kpis\{display:grid;grid-template-columns:repeat\(4,/);
+ assert.match(css,/\.tactical-columns\{display:grid;grid-template-columns:repeat\(4,/);
 });
