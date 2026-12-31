@@ -31,3 +31,46 @@ export function applicability(r,scope){
 export function summary(rows){
  return {total:rows.length,production:rows.filter(r=>isProduction(r.raw)).length,tracked:rows.filter(r=>r.laboral&&!isProduction(r.raw)).length,untracked:rows.filter(r=>!r.laboral).length};
 }
+
+/** Distinct states of the original tracking sheet, with the operational label for Validado. */
+const definitions=[
+ ['En producción','En producción (Validado)','green'],
+ ['Por validar','Por validar','yellow'],
+ ['En pruebas','En pruebas','blue'],
+ ['En desarrollo','En desarrollo','blue'],
+ ['Funcionalidad para Ciclo 1','Funcionalidad para Ciclo 1','purple'],
+ ['Ciclo 2','Ciclo 2','purple'],
+ ['Ciclo 2/3','Ciclo 2/3','purple'],
+ ['Manual','Manual','gray'],
+ ['No aplica integración','No aplica integración','gray'],
+ ['Sin estado','Sin estado','gray'],
+ ['Sin seguimiento táctico','Sin seguimiento táctico','gray']
+].map(([label,filterLabel,color])=>({key:normalize(label),label,filterLabel,color}));
+export function operationalState(row){
+ const key=normalize(row.status);
+ const known=definitions.find(s=>s.key===key);
+ return known||{key,label:row.status,filterLabel:row.status,color:'gray'};
+}
+export function statusOptions(rows){
+ const values=new Map(definitions.map(s=>[s.key,s]));
+ for(const row of rows){const state=operationalState(row);if(!values.has(state.key))values.set(state.key,state);}
+ return [...values.values()];
+}
+/** Multiple specialties use a union, not concatenation (shared integrations remain unique). */
+export function scopeRowsMulti(rows,scopes=[],includeUnconfirmed=false){
+ const valid=[...new Set(scopes)].filter(s=>['laboral','civil','familia'].includes(s));
+ if(!valid.length)return rows;
+ const selectedIds=new Set(valid.flatMap(scope=>scopeRows(rows,scope,includeUnconfirmed).map(r=>r.id)));
+ return rows.filter(r=>selectedIds.has(r.id));
+}
+export function filterSpecialtyRows(rows,{scopes=[],states=[],query='',includeUnconfirmed=false}={}){
+ const scoped=scopeRowsMulti(rows,scopes,includeUnconfirmed);
+ const keys=new Set(states),needle=normalize(query);
+ return scoped.filter(r=>(!keys.size||keys.has(operationalState(r).key))&&
+  (!needle||normalize([r.name,...r.sources.flatMap(m=>[m.source_id,m.integration_name])].join(' ')).includes(needle)));
+}
+export function statusCounts(rows,options=statusOptions(rows)){
+ const count=new Map(options.map(s=>[s.key,0]));
+ for(const row of rows){const key=operationalState(row).key;count.set(key,(count.get(key)||0)+1);}
+ return options.map(s=>({...s,count:count.get(s.key)||0}));
+}
